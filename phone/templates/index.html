@@ -1,0 +1,9 @@
+@'
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Добро пожаловать!</h2>
+    <p>В нашем магазине вы найдете лучшие телефоны по выгодным ценам.</p>
+    <p><a href="/catalog/" style="font-size: 18px;">👉 Перейти в каталог</a></p>
+{% endblock %}
+'@ | Out-File index.html -Encoding UTF8

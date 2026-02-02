@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог телефонов{% endblock %}
+
+{% block content %}
+    <h2>📱 Каталог телефонов</h2>
+    
+    <div class="sort-links">
+        <strong>Сортировка:</strong>
+        <a href="?sort=name" class="{% if sort == 'name' %}active{% endif %}">По имени (А-Я)</a>
+        <a href="?sort=min_price" class="{% if sort == 'min_price' %}active{% endif %}">Сначала дешевые</a>
+        <a href="?sort=max_price" class="{% if sort == 'max_price' %}active{% endif %}">Сначала дорогие</a>
+    </div>
+    
+    <hr>
+    
+    {% for phone in phones %}
+        <div class="phone-item">
+            <h3>
+                <a href="/catalog/{{ phone.slug }}/">{{ phone.name }}</a>
+            </h3>
+            <img src="{{ phone.image }}" alt="{{ phone.name }}">
+            <p><strong>Цена:</strong> {{ phone.price }} руб.</p>
+            <p><strong>Дата выхода:</strong> {{ phone.release_date }}</p>
+            <p><strong>LTE:</strong> 
+                {% if phone.lte_exists %}
+                    <span style="color: green;">✓ Есть</span>
+                {% else %}
+                    <span style="color: red;">✗ Нет</span>
+                {% endif %}
+            </p>
+            <p><a href="/catalog/{{ phone.slug }}/">Подробнее →</a></p>
+        </div>
+    {% empty %}
+        <div style="padding: 20px; background: #fff3cd; border: 1px solid #ffeaa7;">
+            <h3>Телефонов пока нет</h3>
+            <p>Чтобы загрузить данные, выполните в терминале:</p>
+            <code>python manage.py import_phones</code>
+        </div>
+    {% endfor %}
+{% endblock %}

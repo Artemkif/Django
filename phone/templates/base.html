@@ -1,0 +1,39 @@
+@'
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Магазин телефонов{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        header { background: #f8f9fa; padding: 20px; border-radius: 5px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        .phone-item { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .phone-item img { max-width: 150px; max-height: 150px; }
+        .sort-links { margin: 15px 0; }
+        .sort-links a { 
+            display: inline-block; 
+            margin-right: 10px; 
+            padding: 5px 10px; 
+            background: #e9ecef; 
+            border-radius: 3px;
+            text-decoration: none;
+        }
+        .sort-links a.active { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📱 Магазин телефонов</h1>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/catalog/">Каталог</a>
+        </nav>
+    </header>
+    
+    <main style="margin-top: 20px;">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+'@ | Out-File base.html -Encoding UTF8
